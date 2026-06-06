@@ -1,0 +1,4 @@
+interface:
+  display_name: "DaVinci Resolve API"
+  short_description: "Control Resolve via local scripting CLI"
+  default_prompt: "Use $davinci to inspect or modify my currently open Resolve project safely."

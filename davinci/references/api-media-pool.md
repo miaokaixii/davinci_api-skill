@@ -1,0 +1,40 @@
+# MediaPool API
+
+CLI object key: `media_pool`
+
+Load this file only when working with this Resolve object.
+
+| Method | CLI call | Signature | Returns | Meaning |
+| --- | --- | --- | --- | --- |
+| `GetRootFolder` | `--object media_pool --method GetRootFolder` | `GetRootFolder()` | `Folder` | Returns root Folder of Media Pool |
+| `AddSubFolder` | `--object media_pool --method AddSubFolder` | `AddSubFolder(folder, name)` | `Folder` | Adds new subfolder under specified Folder object with the given name. |
+| `RefreshFolders` | `--object media_pool --method RefreshFolders` | `RefreshFolders()` | `Bool` | Updates the folders in collaboration mode |
+| `CreateEmptyTimeline` | `--object media_pool --method CreateEmptyTimeline` | `CreateEmptyTimeline(name)` | `Timeline` | Adds new timeline with given name. |
+| `AppendToTimeline` | `--object media_pool --method AppendToTimeline` | `AppendToTimeline(clip1, clip2, ...)` | `[TimelineItem]` | Appends specified MediaPoolItem objects in the current timeline. Returns the list of appended timelineItems. |
+| `AppendToTimeline` | `--object media_pool --method AppendToTimeline` | `AppendToTimeline([clips])` | `[TimelineItem]` | Appends specified MediaPoolItem objects in the current timeline. Returns the list of appended timelineItems. |
+| `AppendToTimeline` | `--object media_pool --method AppendToTimeline` | `AppendToTimeline([{clipInfo}, ...])` | `[TimelineItem]` | Appends list of clipInfos specified as dict of "mediaPoolItem", "startFrame" (float/int), "endFrame" (float/int), (optional) "mediaType" (int; 1 - Video only, 2 - Audio only), "trackIndex" (int) and "recordFrame" (float/int). Returns the list of appended timelineItems. |
+| `CreateTimelineFromClips` | `--object media_pool --method CreateTimelineFromClips` | `CreateTimelineFromClips(name, clip1, clip2,...)` | `Timeline` | Creates new timeline with specified name, and appends the specified MediaPoolItem objects. |
+| `CreateTimelineFromClips` | `--object media_pool --method CreateTimelineFromClips` | `CreateTimelineFromClips(name, [clips])` | `Timeline` | Creates new timeline with specified name, and appends the specified MediaPoolItem objects. |
+| `CreateTimelineFromClips` | `--object media_pool --method CreateTimelineFromClips` | `CreateTimelineFromClips(name, [{clipInfo}])` | `Timeline` | Creates new timeline with specified name, appending the list of clipInfos specified as a dict of "mediaPoolItem", "startFrame" (float/int), "endFrame" (float/int), "recordFrame" (float/int). |
+| `ImportTimelineFromFile` | `--object media_pool --method ImportTimelineFromFile` | `ImportTimelineFromFile(filePath, {importOptions})` | `Timeline` | Creates timeline based on parameters within given file (AAF/EDL/XML/FCPXML/DRT/ADL/OTIO) and optional importOptions dict, with support for the keys: "timelineName": string, specifies the name of the timeline to be created. Not valid for DRT import "importSourceClips": Bool, specifies whether source clips should be imported, True by default. Not valid for DRT import "sourceClipsPath": string, specifies a filesystem path to search for source clips if the media is inaccessible in their original path and if "importSourceClips" is True "sourceClipsFolders": List of Media Pool folder objects to search for source clips if the media is not present in current folder and if "importSourceClips" is False. Not valid for DRT import "interlaceProcessing": Bool, specifies whether to enable interlace processing on the imported timeline being created. valid only for AAF import |
+| `DeleteTimelines` | `--object media_pool --method DeleteTimelines` | `DeleteTimelines([timeline])` | `Bool` | Deletes specified timelines in the media pool. |
+| `GetCurrentFolder` | `--object media_pool --method GetCurrentFolder` | `GetCurrentFolder()` | `Folder` | Returns currently selected Folder. |
+| `SetCurrentFolder` | `--object media_pool --method SetCurrentFolder` | `SetCurrentFolder(Folder)` | `Bool` | Sets current folder by given Folder. |
+| `DeleteClips` | `--object media_pool --method DeleteClips` | `DeleteClips([clips])` | `Bool` | Deletes specified clips or timeline mattes in the media pool |
+| `ImportFolderFromFile` | `--object media_pool --method ImportFolderFromFile` | `ImportFolderFromFile(filePath, sourceClipsPath="")` | `Bool` | Returns true if import from given DRB filePath is successful, false otherwise sourceClipsPath is a string that specifies a filesystem path to search for source clips if the media is inaccessible in their original path, empty by default |
+| `DeleteFolders` | `--object media_pool --method DeleteFolders` | `DeleteFolders([subfolders])` | `Bool` | Deletes specified subfolders in the media pool |
+| `MoveClips` | `--object media_pool --method MoveClips` | `MoveClips([clips], targetFolder)` | `Bool` | Moves specified clips to target folder. |
+| `MoveFolders` | `--object media_pool --method MoveFolders` | `MoveFolders([folders], targetFolder)` | `Bool` | Moves specified folders to target folder. |
+| `GetClipMatteList` | `--object media_pool --method GetClipMatteList` | `GetClipMatteList(MediaPoolItem)` | `[paths]` | Get mattes for specified MediaPoolItem, as a list of paths to the matte files. |
+| `GetTimelineMatteList` | `--object media_pool --method GetTimelineMatteList` | `GetTimelineMatteList(Folder)` | `[MediaPoolItems]` | Get mattes in specified Folder, as list of MediaPoolItems. |
+| `DeleteClipMattes` | `--object media_pool --method DeleteClipMattes` | `DeleteClipMattes(MediaPoolItem, [paths])` | `Bool` | Delete mattes based on their file paths, for specified MediaPoolItem. Returns True on success. |
+| `RelinkClips` | `--object media_pool --method RelinkClips` | `RelinkClips([MediaPoolItem], folderPath)` | `Bool` | Update the folder location of specified media pool clips with the specified folder path. |
+| `UnlinkClips` | `--object media_pool --method UnlinkClips` | `UnlinkClips([MediaPoolItem])` | `Bool` | Unlink specified media pool clips. |
+| `ImportMedia` | `--object media_pool --method ImportMedia` | `ImportMedia([items...])` | `[MediaPoolItems]` | Imports specified file/folder paths into current Media Pool folder. Input is an array of file/folder paths. Returns a list of the MediaPoolItems created. |
+| `ImportMedia` | `--object media_pool --method ImportMedia` | `ImportMedia([{clipInfo}])` | `[MediaPoolItems]` | Imports file path(s) into current Media Pool folder as specified in list of clipInfo dict. Returns a list of the MediaPoolItems created. Each clipInfo gets imported as one MediaPoolItem unless 'Show Individual Frames' is turned on. Example: ImportMedia([{"FilePath":"file_%03d.dpx", "StartIndex":1, "EndIndex":100}]) would import clip "file_[001-100].dpx". |
+| `ExportMetadata` | `--object media_pool --method ExportMetadata` | `ExportMetadata(fileName, [clips])` | `Bool` | Exports metadata of specified clips to 'fileName' in CSV format. If no clips are specified, all clips from media pool will be used. |
+| `GetUniqueId` | `--object media_pool --method GetUniqueId` | `GetUniqueId()` | `string` | Returns a unique ID for the media pool |
+| `CreateStereoClip` | `--object media_pool --method CreateStereoClip` | `CreateStereoClip(LeftMediaPoolItem, RightMediaPoolItem)` | `MediaPoolItem` | Takes in two existing media pool items and creates a new 3D stereoscopic media pool entry replacing the input media in the media pool. |
+| `AutoSyncAudio` | `--object media_pool --method AutoSyncAudio` | `AutoSyncAudio([MediaPoolItems], {audioSyncSettings})` | `Bool` | Syncs audio for specified [MediaPoolItems] (list). The list must contain a minimum of two MediaPoolItems - at least one video and one audio clip. Returns True if successful. Refer to 'Audio Sync Settings' section for details. |
+| `GetSelectedClips` | `--object media_pool --method GetSelectedClips` | `GetSelectedClips()` | `[MediaPoolItems]` | Returns the current selected MediaPoolItems |
+| `SetSelectedClip` | `--object media_pool --method SetSelectedClip` | `SetSelectedClip(MediaPoolItem)` | `Bool` | Sets the selected MediaPoolItem to the given MediaPoolItem |
